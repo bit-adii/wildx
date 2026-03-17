@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wildlife Explorer — Discover the Wild</title>
+    <meta name="description"
+        content="Immersive wildlife exploration platform. Discover breathtaking animals, untouched habitats, and conservation stories from around the globe." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <span class="logo-icon">🌿</span>
+            <span class="logo-text">WILDLIFE<span class="logo-accent">X</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#animals" class="nav-link">Animals</a></li>
+            <li><a href="#stories" class="nav-link">Stories</a></li>
+            <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            <li><a href="#conservation" class="nav-link">Conservation</a></li>
+        </ul>
+        <button class="nav-cta magnetic-btn" id="navCta">Explore Now</button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#animals">Animals</a></li>
+            <li><a href="#stories">Stories</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#conservation">Conservation</a></li>
+        </ul>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg" id="heroBg">
+            <!-- Background: https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1920 (lion) -->
+            <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1920&q=85&auto=format&fit=crop"
+                alt="Majestic Lion in the wild" class="hero-img" id="heroImg" />
+            <div class="hero-overlay"></div>
+        </div>
+
+        <div class="hero-content" id="heroContent">
+            <div class="hero-eyebrow reveal-text" data-delay="0">
+                <span class="eyebrow-line"></span>
+                National Geographic Style
+                <span class="eyebrow-line"></span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line" data-delay="200">WILDLIFE</span>
+                <span class="title-line title-accent" data-delay="400">EXPLORER</span>
+            </h1>
+
+            <div class="hero-actions reveal-text" data-delay="800">
+                <button class="btn-primary magnetic-btn" id="heroPrimary">Begin Journey</button>
+                <button class="btn-ghost magnetic-btn" id="heroSecondary">
+                    <span class="btn-play">▶</span> Watch Film
+                </button>
+            </div>
+
+            <div class="hero-stats reveal-text" data-delay="1000">
+                <div class="stat-item">
+                    <span class="stat-num" data-target="8700">0</span><span>+</span>
+                    <span class="stat-label">Species</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num" data-target="195">0</span><span>+</span>
+                    <span class="stat-label">Countries</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num" data-target="2400">0</span><span>+</span>
+                    <span class="stat-label">Stories</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator" id="scrollIndicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to Explore</span>
+        </div>
+    </section>
+
+    <!-- ===== ANIMAL CATEGORIES ===== -->
+    <section class="categories section-pad" id="animals">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Kingdoms</span>
+                <h2 class="section-title glitch-text" data-text="THE WILD">THE WILD</h2>
+                <p class="section-subtitle">Explore Earth's most magnificent creatures across every ecosystem.</p>
+            </div>
+
+            <div class="category-grid">
+                <!-- Mammals -->
+                <!-- Image: https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=800 (fox) -->
+                <div class="category-card tilt-card" id="catMammals">
+                    <div class="card-inner">
+                        <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=800&q=80&auto=format&fit=crop"
+                            alt="Mammals - Fox" loading="lazy" />
+                        <div class="card-overlay">
+                            <div class="card-tag">01</div>
+                            <h3>Mammals</h3>
+                            <p>5,500+ species from arctic foxes to blue whales</p>
+                            <button class="card-btn">Discover →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Birds -->
+                <!-- Image: https://images.unsplash.com/photo-1551085254-e96b210db58a?w=800 (eagle) -->
+                <div class="category-card tilt-card" id="catBirds">
+                    <div class="card-inner">
+                        <img src="https://t3.ftcdn.net/jpg/09/03/09/98/360_F_903099897_M9NE5XhMA7yEcAfuDO1MV0m4bXICvnGX.jpg"
+                            alt="Birds - Eagle" loading="lazy" />
+                        <div class="card-overlay">
+                            <div class="card-tag">02</div>
+                            <h3>Birds</h3>
+                            <p>10,000+ avian species soaring across all continents</p>
+                            <button class="card-btn">Discover →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reptiles -->
+                <!-- Image: https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=800 (chameleon) -->
+                <div class="category-card tilt-card" id="catReptiles">
+                    <div class="card-inner">
+                        <img src="https://media.gettyimages.com/id/1288853353/photo/close-up-of-green-iguana-on-tree-trunk-avenue-agropolis-montpellier-france.jpg?s=612x612&w=0&k=20&c=MAQrGIlC9cHiFyJOaQZvkl6qf1hdXqXwIo_RLAcSTgc="
+                            alt="Reptiles - Chameleon" loading="lazy" />
+                        <div class="card-overlay">
+                            <div class="card-tag">03</div>
+                            <h3>Reptiles</h3>
+                            <p>10,000+ cold-blooded masters of adaptation</p>
+                            <button class="card-btn">Discover →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marine -->
+                <!-- Image: https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=800 (seal) -->
+                <div class="category-card tilt-card" id="catMarine">
+                    <div class="card-inner">
+                        <img src="https://thumbs.dreamstime.com/b/tropical-marine-life-red-sea-17535318.jpg"
+                            alt="Marine Life - Dolphin" loading="lazy" />
+                        <div class="card-overlay">
+                            <div class="card-tag">04</div>
+                            <h3>Marine Life</h3>
+                            <p>Vast ocean depths teeming with ancient wonders</p>
+                            <button class="card-btn">Discover →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 3D CUBE CAROUSEL ===== -->
+    <section class="cube-section section-pad">
+        <!-- Atmospheric environment background -->
+        <div class="cube-bg-env" aria-hidden="true">
+            <div class="cube-env-fog"></div>
+            <div class="cube-env-beams">
+                <div class="beam beam-1"></div>
+                <div class="beam beam-2"></div>
+                <div class="beam beam-3"></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Featured</span>
+                <h2 class="section-title">ICONIC<br /><span class="title-stroke">WILDLIFE</span></h2>
+            </div>
+
+            <div class="cube-scene-wrapper">
+                <div class="cube-scene" id="cubeScene">
+                    <div class="cube" id="cube3d">
+                        <!-- Face 1: Lion — https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600 -->
+                        <div class="cube-face cube-front">
+                            <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600&q=80&auto=format&fit=crop"
+                                alt="Lion" />
+                            <div class="face-label"><span>Lion</span><small>Panthera leo · Africa</small></div>
+                        </div>
+                        <!-- Face 2: Tiger — https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=600 -->
+                        <div class="cube-face cube-back">
+                            <img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=600&q=80&auto=format&fit=crop"
+                                alt="Tiger" />
+                            <div class="face-label"><span>Tiger</span><small>Panthera tigris · Asia</small></div>
+                        </div>
+                        <!-- Face 3: Elephant — https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600 -->
+                        <div class="cube-face cube-left">
+                            <img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600&q=80&auto=format&fit=crop"
+                                alt="Elephant" />
+                            <div class="face-label"><span>Elephant</span><small>Loxodonta · Africa</small></div>
+                        </div>
+                        <!-- Face 4: Wolf — https://images.unsplash.com/photo-1510771463146-e89e6e86560e?w=600 -->
+                        <div class="cube-face cube-right">
+                            <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600&q=80&auto=format&fit=crop"
+                                alt="Wolf" onerror="this.src='https://source.unsplash.com/600x600/?wolf,wildlife'" />
+                            <div class="face-label"><span>Wolf</span><small>Canis lupus · Global</small></div>
+                        </div>
+                        <!-- Face 5: Eagle — https://images.unsplash.com/photo-1579591919791-0e4f4e6819e5?w=600 -->
+                        <div class="cube-face cube-top">
+                            <img src="https://images.unsplash.com/photo-1579591919791-0e4f4e6819e5?w=600&q=80&auto=format&fit=crop"
+                                alt="Eagle" />
+                            <div class="face-label"><span>Eagle</span><small>Aquila chrysaetos · N. America</small>
+                            </div>
+                        </div>
+                        <!-- Face 6: Leopard — https://images.unsplash.com/photo-1456926631375-92c8ce872def?w=600 -->
+                        <div class="cube-face cube-bottom">
+                            <img src="https://images.unsplash.com/photo-1456926631375-92c8ce872def?w=600&q=80&auto=format&fit=crop"
+                                alt="Leopard" />
+                            <div class="face-label"><span>Leopard</span><small>Panthera pardus · Africa</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ground shadow -->
+                <div class="cube-shadow" aria-hidden="true"></div>
+
+                <!-- Reflection -->
+                <div class="cube-reflection" aria-hidden="true">
+                    <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600&q=60&auto=format&fit=crop"
+                        alt="" />
+                </div>
+
+                <div class="cube-controls">
+                    <button class="cube-btn" id="cubeLeft" aria-label="Rotate left">‹</button>
+                    <button class="cube-btn" id="cubeRight" aria-label="Rotate right">›</button>
+                </div>
+                <div class="cube-hint">Drag to rotate • Auto-spinning</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURED STORIES ===== -->
+    <section class="stories section-pad" id="stories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Stories</span>
+                <h2 class="section-title">WILD<br /><span class="title-stroke">CHRONICLES</span></h2>
+            </div>
+
+            <div class="stories-grid">
+                <!-- Story 1 — https://images.unsplash.com/photo-1503656142023-618e7d1f435a?w=900 (cheetah) -->
+                <article class="story-card story-large tilt-card" id="storyCheetah">
+                    <div class="story-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1503656142023-618e7d1f435a?w=900&q=80&auto=format&fit=crop"
+                            alt="Cheetah hunt story" loading="lazy" />
+                    </div>
+                    <div class="story-body">
+                        <span class="story-category">Mammals</span>
+                        <h3>The Last Sprint — A Cheetah's Final Hunt</h3>
+                        <p>In the heart of the Serengeti, a mother cheetah makes a life-or-death decision at 70 mph.</p>
+                        <a href="#" class="story-link">Read Story <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- Story 2 — https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=700 (humpback whale) -->
+                <article class="story-card tilt-card" id="storyWhale">
+                    <div class="story-img-wrap">
+                        <img src="https://t4.ftcdn.net/jpg/03/77/17/75/360_F_377177523_di6p3yHLaqVR7omYt8N5LBhyyCvS2mvW.jpg"
+                            alt="Humpback Whale" loading="lazy" />
+                    </div>
+                    <div class="story-body">
+                        <span class="story-category">Marine</span>
+                        <h3>Songs of the Deep</h3>
+                        <p>Decoding the haunting melodies of humpback whales.</p>
+                        <a href="#" class="story-link">Read Story <span>→</span></a>
+                    </div>
+                </article>
+
+                <!-- Story 3 — https://images.unsplash.com/photo-1527018601619-a508a2be00cd?w=700 (polar bear) -->
+                <article class="story-card tilt-card" id="storyBear">
+                    <div class="story-img-wrap">
+                        <img src="https://media.istockphoto.com/id/483257198/photo/polar-bear-golden-portrait.jpg?s=612x612&w=0&k=20&c=KnMv3cGN-5oF6PudjoI_PR6R_NF2YAgE-3L8_YwxUMg="
+                            alt="Polar Bear" loading="lazy" />
+                    </div>
+                    <div class="story-body">
+                        <span class="story-category">Arctic</span>
+                        <h3>Thin Ice — Polar Bear Survival</h3>
+                        <p>Climate change is melting the frozen hunting grounds.</p>
+                        <a href="#" class="story-link">Read Story <span>→</span></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="gallery section-pad" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Gallery</span>
+                <h2 class="section-title">VISUAL<br /><span class="title-stroke">SAFARI</span></h2>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600 fox -->
+                <div class="gallery-item" data-label="Arctic Fox">
+                    <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600&q=80&auto=format&fit=crop"
+                        alt="Arctic Fox" loading="lazy" />
+                    <div class="gallery-hover">
+                        <span class="g-icon">🦊</span>
+                        <span>Arctic Fox</span>
+                    </div>
+                </div>
+                <!-- Polar Bear — wide (right 2 cols) -->
+                <div class="gallery-item gallery-wide" data-label="Polar Bear">
+                    <img src="https://media.istockphoto.com/id/483257198/photo/polar-bear-golden-portrait.jpg?s=612x612&w=0&k=20&c=KnMv3cGN-5oF6PudjoI_PR6R_NF2YAgE-3L8_YwxUMg="
+                        alt="Polar Bear" loading="lazy" />
+                    <div class="gallery-hover">
+                        <span class="g-icon">🐻‍❄️</span>
+                        <span>Polar Bear</span>
+                    </div>
+                </div>
+                <!-- Lion — wide (left 2 cols) -->
+                <div class="gallery-item gallery-wide" data-label="Lion">
+                    <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600&q=80&auto=format&fit=crop"
+                        alt="Lion" loading="lazy" />
+                    <div class="gallery-hover">
+                        <span class="g-icon">🦁</span>
+                        <span>African Lion</span>
+                    </div>
+                </div>
+                <!-- Elephant — narrow (right 1 col) -->
+                <div class="gallery-item" data-label="Elephant">
+                    <img src="https://thumbs.dreamstime.com/b/portrait-asian-elephant-indonesia-sumatra-way-kambas-national-park-excellent-illustration-80026259.jpg"
+                        alt="Elephant" loading="lazy" />
+                    <div class="gallery-hover">
+                        <span class="g-icon">🐘</span>
+                        <span>African Elephant</span>
+                    </div>
+                </div>
+                <!-- https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=600 chameleon -->
+                <div class="gallery-item" data-label="Chameleon">
+                    <img src="https://media.gettyimages.com/id/1256823408/photo/veiled-chameleon-and-baby-chameleon-close-up-portrait-on-white-background.jpg?s=612x612&w=0&k=20&c=WjFaqzrz09-erCB8iigoy1CyXVqvMx79Ih7K3gpkrM0="
+                        onerror="this.src='https://source.unsplash.com/featured/800x1000/?chameleon,reptile'"
+                        alt="Chameleon" loading="lazy" />
+                    <div class="gallery-hover">
+                        <span class="g-icon">🦎</span>
+                        <span>Chameleon</span>
+                    </div>
+                </div>
+                <!-- Eagle — wide (right 2 cols) -->
+                <div class="gallery-item gallery-wide" data-label="Eagle">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/069/795/873/small/majestic-golden-eagle-portrait-a-study-in-detail-of-a-noble-bird-of-prey-photo.jpg"
+                        alt="Eagle" loading="lazy" />
+                    <div class="gallery-hover">
+                        <span class="g-icon">🦅</span>
+                        <span>Golden Eagle</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONSERVATION ===== -->
+    <section class="conservation section-pad" id="conservation">
+        <!-- Background: https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920 (forest) -->
+        <div class="conservation-bg">
+            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920&q=80&auto=format&fit=crop"
+                alt="Ancient Forest" loading="lazy" />
+            <div class="conservation-overlay"></div>
+        </div>
+        <div class="conservation-content container">
+            <div class="section-tag">Conservation</div>
+            <h2 class="conservation-title">
+                <span class="title-line">Act Before</span>
+                <span class="title-line title-accent">It's Too Late</span>
+            </h2>
+            <p class="conservation-text">
+                Over <strong>1 million species</strong> face extinction. Every action, no matter how small, contributes
+                to the fight for our planet's biodiversity.
+            </p>
+            <div class="conservation-stats">
+                <div class="con-stat">
+                    <span class="con-num">1M+</span>
+                    <span>Species at risk</span>
+                </div>
+                <div class="con-stat">
+                    <span class="con-num">68%</span>
+                    <span>Wildlife decline since 1970</span>
+                </div>
+                <div class="con-stat">
+                    <span class="con-num">3</span>
+                    <span>Species lost daily</span>
+                </div>
+            </div>
+            <div class="conservation-actions">
+                <button class="btn-primary magnetic-btn" id="donateBtn">Support Conservation</button>
+                <button class="btn-ghost-light magnetic-btn" id="learnBtn">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-glow"></div>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="logo-icon">🌿</span>
+                    <span class="logo-text">WILDLIFE<span class="logo-accent">X</span></span>
+                    <p>Bringing the wild world closer, one story at a time.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Explore</h4>
+                        <a href="#">Animals</a>
+                        <a href="#">Habitats</a>
+                        <a href="#">Stories</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Discover</h4>
+                        <a href="#">Gallery</a>
+                        <a href="#">Films</a>
+                        <a href="#">Maps</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Act</h4>
+                        <a href="#">Donate</a>
+                        <a href="#">Volunteer</a>
+                        <a href="#">Partner</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 WildlifeX. All rights reserved by team BigO.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                    <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                    <a href="#" class="social-link" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
